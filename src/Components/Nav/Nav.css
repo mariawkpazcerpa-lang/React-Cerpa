@@ -26,3 +26,32 @@ nav img{
     filter: brightness(0%);
     filter: invert(100%);
 }
+@media (max-width: 768px) {
+    .nav{
+        
+        ul{
+            list-style: none;
+            display: flex;
+            gap: 0,1rem !important;
+        }
+        a{
+            text-decoration: none;
+            font-family: var(--font-secondary);
+            font-weight: 200;
+            color: whitesmoke;
+            font-size: 0.8rem;
+        }
+        li{
+            padding: 0,4rem !important;
+            Link{
+                font-size: 0,5rem !important;
+            }
+        }
+        img{
+            width: 0,5rem !important;
+            gap: 0;
+            filter: brightness(0%);
+            filter: invert(100%);
+        }
+    }
+}

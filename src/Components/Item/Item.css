@@ -1,5 +1,6 @@
 .card {
   width: 20rem;
+  align-self: center;
   display: flex;
   flex-direction: column;
 
@@ -25,8 +26,9 @@
 }
 
 .card h3 {
+  text-align: center;
   padding: 1rem 1rem 0.4rem;
-  font-size: 1.35rem;
+  font-size: 1.35rem !important;
   color: var(--text)!important;
 }
 
@@ -38,20 +40,20 @@
 }
 
 .card p:last-of-type {
-  padding: 1rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text);
+  padding: 1rem !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--text)!important;
 }
 
 .card button {
-  margin: 0 1rem 1rem;
+  margin: 0 1rem 1rem !important;
 }
 
 .card p:first-of-type {
   display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1 !important;
+  line-clamp: 1 !important;
+  -webkit-box-orient: vertical !important;
   overflow: hidden;
 }

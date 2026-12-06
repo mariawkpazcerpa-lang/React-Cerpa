@@ -1,24 +1,43 @@
-import {Routes, Route,} from 'react-router-dom'
+import {Navigate,Routes, Route,} from 'react-router-dom'
 import {ItemListContainer} from './Components/ItemListContainer/ItemListContainer.jsx'
 import {ItemDetailContainer} from './Components/ItemDetailContainer/ItemDetailContainer.jsx'
 import {CartView} from './Components/Cart/CartView.jsx'
+import {ProductFormContainer} from "./Components/AdminComponents/ProductForm/ProductFormContainer.jsx"
+import { Dashboard } from "./Components/AdminComponents/Dashboard/Dashboard.jsx"
+import {ProductSuccess} from "./Components/AdminComponents/Product.Success.jsx"
+import { PublicLayout } from './layouts/PublicLayout.jsx'
+import { AdminLayout } from "./layouts/AdminLayout.jsx"
+import { Login } from './Components/Login/Login.jsx'
+import { ProtectedRoute } from './Components/ProtectedRoute/ProtectedRoute.jsx'
 import {About} from './Components/About/About.jsx'
-import {Header} from './Components/Header/Header.jsx'
 import './App.css'
+
 
 function App() {
 
   return (
     <>
-      <Header />
+      
       <main>
         <Routes>
+          <Route element={<PublicLayout />}>
             <Route path="/" element={<ItemListContainer />} />
             <Route path="/Cart" element={<CartView />} />
             <Route path="/product/:id" element={<ItemDetailContainer />} />
             <Route path="/category/:category" element={<ItemListContainer />} />
             <Route path="/About" element={<About />} />
-
+          </Route>
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element= {
+            <ProtectedRoute>
+              <AdminLayout/>
+            </ProtectedRoute>
+          }>
+            <Route index element={<Navigate to={"dashboard"}/>}/>
+            <Route path='dashboard' element={<Dashboard />} />
+            <Route path="products/new" element={<ProductFormContainer/>}/>
+            <Route path="products/success/:id" element={<ProductSuccess/>}/>
+          </Route>
         </Routes>
       </main>
       </>

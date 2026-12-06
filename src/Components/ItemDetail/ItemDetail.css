@@ -1,11 +1,36 @@
 .detail-wrapper {
-  max-width: 20rem;
+  width: 90% !important;
   margin: auto;
 }
 
 .detail-wrapper .card p:first-of-type {
-  display: block;
+  display: flex;
   overflow: visible;
   line-clamp: unset;
   -webkit-box-orient: initial;
+}
+ 
+.card h3 {
+  padding: 1rem 1rem 0.4rem;
+  font-size: 1.35rem !important;
+  color: var(--text)!important;
+}
+
+.card p:first-of-type {
+  padding: 0 1rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .detail-wrapper .card {
+    flex-direction: column;
+  }
+
+  .detail-wrapper .card img {
+    width: 100%;
+    min-height: 16rem;
+  }
 }

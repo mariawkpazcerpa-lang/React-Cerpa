@@ -1,0 +1,25 @@
+.footer {
+    width: 100% !important;
+    align-content: center;
+    justify-content: center;
+    
+    background-color: var(--card);
+}
+p, span {
+    padding: 0 1.7rem 0;
+    margin: 0;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    flex: 1;
+}
+.detail-wrapper span.salto-bloque {
+  display: block;
+  margin-top: 0.4rem;
+}
+.footer-copy, .footer-contact {
+    align-content: center !important;
+}
