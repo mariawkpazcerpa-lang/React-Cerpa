@@ -20,6 +20,50 @@ p, span {
   display: block;
   margin-top: 0.4rem;
 }
+
+span{
+     display: flex;
+    flex-direction: row;
+}
+
+.icon{
+    width: 1.5rem;
+    padding-right: 0.5rem;
+    filter: brightness(0%);
+    filter: invert(100%);
+}
+
 .footer-copy, .footer-contact {
     align-content: center !important;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+    .footer-copy, .footer-contact {
+         align-content: center !important;
+         justify-content: center;
+    }
+    p, span {
+        padding: 0 1rem;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    span{
+        display: flex;
+        flex-direction: column;
+    }
+    p{
+        padding-top: 1rem;
+    }
+    .icon{
+    padding-top: 1rem !important;
+    width: 1.5rem;
+    filter: brightness(0%);
+    filter: invert(100%)
+    }
 }

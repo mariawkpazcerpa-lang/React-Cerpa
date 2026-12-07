@@ -2,6 +2,7 @@
     list-style: none;
     display: flex;
     gap: 1.2rem;
+    padding: 0 1.5rem;
 }
 .nav li{
     padding: 10px;
@@ -22,7 +23,7 @@ nav li:hover{
 }
 
 nav img{
-    width: 1.5rem;
+    width: 2rem;
     filter: brightness(0%);
     filter: invert(100%);
 }
@@ -42,14 +43,13 @@ nav img{
             font-size: 0.8rem;
         }
         li{
-            padding: 0,4rem !important;
+            padding: 0.4rem !important;
             Link{
-                font-size: 0,5rem !important;
+                font-size: 0.7rem !important;
             }
         }
         img{
-            width: 0,5rem !important;
-            gap: 0;
+            width: 3rem !important;
             filter: brightness(0%);
             filter: invert(100%);
         }

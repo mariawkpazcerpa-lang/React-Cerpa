@@ -21,15 +21,21 @@ export const Dashboard = () => {
             <section className="dashboard-actions">
                 <h3>Acciones Rápidas</h3>
                 <div className="actions-grid">
+                    <div className="action">
                     <Link to="/admin/products/new" className="action-card">
                         ➕ Cargar.
                     </Link>
+                    </div>
+                    <div className="action">
                     <Link to="#" className="action-card disabled">
                         ✏️ Modificar.
                     </Link>
+                    </div>
+                    <div className="action">
                     <Link to="#" className="action-card disabled">
                         🗑️ Eliminar.
                     </Link>
+                    </div>
                 </div>
             </section>
             <section className="dashboard-help">

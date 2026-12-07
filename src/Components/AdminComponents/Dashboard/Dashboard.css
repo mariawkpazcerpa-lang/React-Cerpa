@@ -1,0 +1,92 @@
+.dashboard{
+    background: linear-gradient( var(--bg), var(--surface));
+    background-size: cover;
+    min-height: 100vh;
+    height: 100%;
+    align-items: center;
+    
+        h3{
+            font-size: 2.5rem;
+            padding: 2rem;
+        }
+        p{
+            font-size: 1.2rem;
+        }
+}
+.btn-secondary{
+    color: var(--text-secondary) !important;
+}
+.actions-grid{
+    display:grid;
+    padding: 2rem;
+    grid-template-columns: 1fr ;
+    align-content: center;
+    justify-items: center;
+}
+.action{
+        padding: 1rem;
+        justify-content: center;
+        align-self: center;
+        font-size: 2rem;
+}
+
+
+.primary {
+  color: var(--text);
+}
+
+.secondary {
+  color: var(--text-secondary);
+}
+
+.disabled {
+  color: var(--disabled);
+}
+
+.bg-primary {
+  background: var(--primary);
+}
+
+.bg-success {
+  background: var(--success);
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--card);
+  transition: 0.25s;
+}
+.bg-success,
+.bg-delete {
+  color: var(--disabled) !important;
+  background-color: var(--card);
+}
+
+.bg-primary:hover {
+  background: var(--primary-hover);
+}
+
+.bg-success:hover {
+  filter: brightness(0.9);
+}
+
+.bg-delete:hover {
+  filter: brightness(0.9);
+}
+
+.btn:disabled {
+  background: var(--disabled);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  filter: none;
+}
+
+nav{
+  width: 100% !important;
+  height: 1,5rem !important;
+}
+
