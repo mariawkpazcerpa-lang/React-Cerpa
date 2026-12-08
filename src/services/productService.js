@@ -6,10 +6,13 @@ import{
     getDocs,
     query,
     where,
+    updateDoc,
+    deleteDoc,
 } from "firebase/firestore";
 import { db } from "../firebase/config";
 
 const productsRef = collection(db, "products");
+
 
 
 /** TRAER PRODUCTOS **/ 
@@ -52,29 +55,57 @@ export const getProductById = async (id) => {
 /** FILTRAR PRODUCTO POR CATEGORIA **/
 
 export const getByCategory = async (category) => {
-    try{
-        let queryRef;
-        if (category) {
-            queryRef = query(productsRef, where("category", "==", category));
-        } else {
-            queryRef = productsRef;
-        }
+  try {
+    let queryRef;
 
-        const snapshot = await getDocs(queryRef);
-        const productsFormat = snapshot.docs.map((doc) => {
-            return {id: doc.id, ...doc.data()};
-        });
-        return productsFormat;
-    } catch (error) {
-        console.error("Error al filtrar producto: ", error);
-        throw error;
+    if (category) {
+      queryRef = query(productsRef, where("category", "==", category));
+    } else {
+      queryRef = productsRef;
     }
+
+
+    const snapshot = await getDocs(queryRef);
+
+    const productsFormat = snapshot.docs.map((doc) => {
+      return { id: doc.id, ...doc.data() };
+    });
+    return productsFormat;
+  } catch (error) {
+    console.error("Error al filtrar productos:", error);
+    throw error;
+  }
+};
+
+/** FILTRAR PRODUCTO POR NOMBRE **/
+
+export const getByName = async (name) => {
+  try {
+    let queryRef;
+
+    if (name) {
+      queryRef = query(productsRef, where("name", "==", name));
+    } else {
+      queryRef = productsRef;
+    }
+
+
+    const snapshot = await getDocs(queryRef);
+
+    const productsFormat = snapshot.docs.map((doc) => {
+      return { id: doc.id, ...doc.data() };
+    });
+    return productsFormat;
+  } catch (error) {
+    console.error("Error al filtrar productos:", error);
+    throw error;
+  }
 };
 
 
 /** ALTA DE PRODUCTO**/
 
-export const createProduct = async (productData) => {
+export const createProduct = async (id, updatedData) => {
     try{
         const docRef = await addDoc(productsRef, productData);
         return docRef.id;
@@ -84,3 +115,28 @@ export const createProduct = async (productData) => {
         throw error;
     }
 };
+
+/** MODIFICAR PRODUCTO**/
+const updateProduct = async (productData) => {
+    try{
+        const productRef = doc(productsRef, id);
+        await updateDoc(productRef, updatedData);
+        return {id, ...updatedData};
+    } catch (error) {
+        console.error("Error al modificar Producto: ", error);
+        throw error;
+    }
+}
+
+
+/** ELIMINAR PRODUCTO**/
+const deleteProduct = async (id) => {
+    try{
+        const productRef = doc(productsRef, id);
+        await updateDoc(productRef,);
+        return id;
+    } catch (error) {
+        console.error("Error al eliminar Producto: ", error);
+        throw error;
+    }
+}

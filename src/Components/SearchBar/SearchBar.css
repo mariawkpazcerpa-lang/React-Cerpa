@@ -1,0 +1,30 @@
+.search-container{
+    position: relative;
+    width: 15rem;
+    flex: 0 0 auto;
+
+    input{
+    width: 100% !important;
+    height: 2rem !important;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    box-sizing: border-box;}
+}
+.search-results {
+    position: absolute;
+    list-style: none;
+    display: flex;
+    align-items: stretch;
+    padding: 0.2rem !important;
+    gap:0.2rem !important;
+    flex-direction: column;
+    top: 100%;   
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+    max-height: 250px;
+    overflow-y: auto;
+    a{
+        font-size: 0.9rem;
+    }
+}
