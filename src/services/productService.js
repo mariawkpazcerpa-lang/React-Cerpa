@@ -117,11 +117,11 @@ export const createProduct = async (id, updatedData) => {
 };
 
 /** MODIFICAR PRODUCTO**/
-const updateProduct = async (productData) => {
+export const updateProduct = async (id,productData) => {
     try{
         const productRef = doc(productsRef, id);
-        await updateDoc(productRef, updatedData);
-        return {id, ...updatedData};
+        await updateDoc(productRef, productData);
+        return {id, ...productData};
     } catch (error) {
         console.error("Error al modificar Producto: ", error);
         throw error;
@@ -130,10 +130,10 @@ const updateProduct = async (productData) => {
 
 
 /** ELIMINAR PRODUCTO**/
-const deleteProduct = async (id) => {
+export const deleteProduct = async (id) => {
     try{
         const productRef = doc(productsRef, id);
-        await updateDoc(productRef,);
+        await deleteDoc(productRef);
         return id;
     } catch (error) {
         console.error("Error al eliminar Producto: ", error);

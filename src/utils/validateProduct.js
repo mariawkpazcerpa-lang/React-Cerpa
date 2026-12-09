@@ -1,4 +1,4 @@
-export const validateProduct = (product) => {
+export const validateProduct = (product,{ isUpdate = false } = {}) => {
     const errors = {};
 
     if(!product.name?.trim()) {
@@ -15,8 +15,15 @@ export const validateProduct = (product) => {
     if(!product.category?.trim()) {
         errors.category = "La categoría del producto es obligatoria";
     }
-    if(!product.file) {
+    const shouldSkipImageCheck = Boolean(
+        product.ignoreEmptyImage ||
+        product.skipFileRequired ||
+        (isUpdate && (product.previewUrl || product.image || product.imageUrl))
+    );
+
+    if (!product.file && !shouldSkipImageCheck) {
         errors.file = "Debe seleccionar una imagen para el producto";
     }
+
     return errors;
 };

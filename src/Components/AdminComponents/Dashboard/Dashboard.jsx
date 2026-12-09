@@ -27,12 +27,12 @@ export const Dashboard = () => {
                     </Link>
                     </div>
                     <div className="action">
-                    <Link to="#" className="action-card disabled">
+                    <Link to="/admin/products/update" className="action-card">
                         ✏️ Modificar.
                     </Link>
                     </div>
                     <div className="action">
-                    <Link to="#" className="action-card disabled">
+                    <Link to="/admin/products/delete" className="action-card">
                         🗑️ Eliminar.
                     </Link>
                     </div>

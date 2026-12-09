@@ -1,5 +1,7 @@
 export const ProductFormUI = ({
     product,
+    previewUrl = "",
+    isEditing = false,
     errors,
     loading,
     onChange,
@@ -9,7 +11,7 @@ export const ProductFormUI = ({
     return (
         <section>
             <form className="product-form" onSubmit={onSubmit}>
-                <h2>Agregar nuevo producto.</h2>
+                <h2>{isEditing ? "Modificar producto." : "Agregar nuevo producto."}</h2>
                 <div>
                     <label>Nombre:</label>
                     <input
@@ -52,6 +54,13 @@ export const ProductFormUI = ({
                 </div>
                 <div>
                     <label>Imagen:</label>
+                    {previewUrl && (
+                        <img
+                            src={previewUrl}
+                            alt={product.name || "Imagen del producto"}
+                            className="product-preview"
+                        />
+                    )}
                     <input
                         type="file"
                         accept="image/*"

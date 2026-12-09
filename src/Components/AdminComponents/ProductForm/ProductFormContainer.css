@@ -10,6 +10,53 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
+.admin-update-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;                 
+  padding-top: 48px;            
+  box-sizing: border-box;
+}
+.search-wrapper{
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto;        
+  padding: 6px !important;
+  
+  background-color:  var(--card);
+  border-radius: 0.5rem;
+     li{
+      align-content: center;
+      padding: 10px;
+      background-color: var(--card);
+      border-radius: 5px;
+      transition: all 0.3s ease-in-out;
+       button{
+        background-color: transparent;
+        border: none;
+        text-decoration: none;
+        font-family: var(--font-secondary);
+        font-weight: 275;
+        color:  var(--text-secondary);
+        font-size: 1.2rem;
+    }
+  }
+     input{
+      width: 95% !important;
+      max-width: 95% !important;
+      margin: 0.5rem;
+      border-radius: 0.2rem;
+      border: none;
+      justify-content: center !important;
+      align-items: center !important;
+      align-self: center;
+      color: var(--border);
+      font-family: var(--font-secondary);
+    }
+}
 .product-form h2 {
   margin-bottom: 2rem;
   text-align: center;

@@ -3,6 +3,8 @@ import {ItemListContainer} from './Components/ItemListContainer/ItemListContaine
 import {ItemDetailContainer} from './Components/ItemDetailContainer/ItemDetailContainer.jsx'
 import {CartView} from './Components/Cart/CartView.jsx'
 import {ProductFormContainer} from "./Components/AdminComponents/ProductForm/ProductFormContainer.jsx"
+import {ProdUpdateFormContainer} from "./Components/AdminComponents/ProductForm/ProdUpdateFormContainer.jsx"
+import { ProdDeleteFormContainer } from './Components/AdminComponents/ProductForm/ProdDeleteFormContainer.jsx'
 import { Dashboard } from "./Components/AdminComponents/Dashboard/Dashboard.jsx"
 import {ProductSuccess} from "./Components/AdminComponents/Product.Success.jsx"
 import { PublicLayout } from './layouts/PublicLayout.jsx'
@@ -36,6 +38,9 @@ function App() {
             <Route index element={<Navigate to={"dashboard"}/>}/>
             <Route path='dashboard' element={<Dashboard />} />
             <Route path="products/new" element={<ProductFormContainer/>}/>
+            <Route path="products/update" element={<ProdUpdateFormContainer/>}/>
+            <Route path="products/delete" element={<ProdDeleteFormContainer/>}/>
+       
             <Route path="products/success/:id" element={<ProductSuccess/>}/>
           </Route>
         </Routes>
