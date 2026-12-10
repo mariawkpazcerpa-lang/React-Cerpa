@@ -1,5 +1,5 @@
 .success-page{
-     background: linear-gradient( var(--bg), var(--surface));
+    background: linear-gradient( var(--bg), var(--surface));
     background-size: cover;
     min-height: 100vh;
     height: 100%;

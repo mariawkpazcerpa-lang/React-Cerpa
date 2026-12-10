@@ -9,6 +9,43 @@
 
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
+.delete-confirmation-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  p{
+    color: var(--border) !important;
+    font-size: 1.5rem;
+  }
+  h3{
+    color: var(--border) !important;
+    font-size: 2rem;
+  }
+  .delete-preview-img{
+    align-self: center !important;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0.5rem;
+    
+  }
+  .delete-actions{
+    display: flex ;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+  }
+  button{
+    width: 8rem;
+    height: 3rem;
+    margin: 1rem;
+    background-color: var(--border);
+    color: var(--text-secondary);
+    border-radius: 0.5rem;
+    font-family: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+}
 
 .admin-update-container{
   display: flex;
