@@ -105,7 +105,7 @@ export const getByName = async (name) => {
 
 /** ALTA DE PRODUCTO**/
 
-export const createProduct = async (id, updatedData) => {
+export const createProduct = async (productData) => {
     try{
         const docRef = await addDoc(productsRef, productData);
         return docRef.id;

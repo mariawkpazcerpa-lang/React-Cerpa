@@ -1,7 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
+import { Helmet } from 'react-helmet-async';
 import "./Login.css";
+
 
 export const Login = () => {
     const { login } = useAuth();
@@ -26,7 +28,15 @@ export const Login = () => {
         }
     };
     return(
+        <section>
+            <Helmet>
+                <title>Iniciar Sesión Admin | Oniric</title>
+                <meta name="description" content="Acceso exclusivo para administradores de Oniric." />
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
+
         <form onSubmit={handleSubmit} className="login-form">
+
             <h2>Iniciar Sesión</h2>
             <div className="form-group">
                 <label>Email</label>
@@ -54,5 +64,6 @@ export const Login = () => {
                 Ingresar
             </button>
         </form>
+        </section>
     )
 };

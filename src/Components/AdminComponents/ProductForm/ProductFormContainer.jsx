@@ -4,6 +4,8 @@ import { ProductFormUI } from "./ProductFormUI";
 import { validateProduct } from "../../../utils/validateProduct";
 import { uploadImage } from "../../../services/uploadImage";
 import { createProduct } from "../../../services/productService";
+import { Helmet } from 'react-helmet-async';
+
 import "./ProductFormContainer.css"
 
 export const ProductFormContainer = () => {
@@ -54,7 +56,7 @@ export const ProductFormContainer = () => {
             console.log("4. Producto creado con ID:", id);
             setFile(null);
 
-            navigate(`/admin/products/success/${id}`, {replace:true})
+            navigate(`/admin/products/success/${id}`, {replace:true  , state:{ action: "created",},})
         } catch (error) {
             console.error("5. Error en handleSubmit:", error);
             setErrors({ general: error.message });
@@ -63,6 +65,12 @@ export const ProductFormContainer = () => {
         }
     }; 
     return (
+        <section>
+        <Helmet>
+            <title>Crear Producto | Admin Oniric</title>
+            <meta name="description" content="Agregar una nueva prenda al catálogo de Oniric." />
+            <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <ProductFormUI
         product={product}
         errors={errors}
@@ -71,6 +79,7 @@ export const ProductFormContainer = () => {
         onFileChange={handleFileChange}
         onSubmit={handleSubmit}
         />
+        </section>
     );
 };
 

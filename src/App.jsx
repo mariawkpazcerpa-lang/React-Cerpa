@@ -11,6 +11,7 @@ import { PublicLayout } from './layouts/PublicLayout.jsx'
 import { AdminLayout } from "./layouts/AdminLayout.jsx"
 import { Login } from './Components/Login/Login.jsx'
 import { ProtectedRoute } from './Components/ProtectedRoute/ProtectedRoute.jsx'
+import { Helmet } from 'react-helmet-async';
 import {About} from './Components/About/About.jsx'
 import './App.css'
 
@@ -19,7 +20,11 @@ function App() {
 
   return (
     <>
-      
+       <Helmet>
+        <title>Inicio | Oniric Moda</title>
+        <meta name="description" content="Bienvenido a nuestra tienda online." />
+      </Helmet>
+
       <main>
         <Routes>
           <Route element={<PublicLayout />}>

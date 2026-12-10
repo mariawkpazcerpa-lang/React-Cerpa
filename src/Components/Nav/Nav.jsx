@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CartWidget from "/src/assets/cart.png";
+import { BsCart4 } from "react-icons/bs";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { SearchBar } from "../SearchBar/SearchBar";
@@ -45,7 +45,7 @@ export const Nav = () => {
                 <ul className="nav-2">
                     <li>
                         <Link to="/Cart">
-                            <img src={CartWidget} alt="Carrito"/>
+                            <BsCart4 />
                             {totalItems > 0 && <span className="incart">{getTotalItems}</span>}
                         </Link>
                     </li>  

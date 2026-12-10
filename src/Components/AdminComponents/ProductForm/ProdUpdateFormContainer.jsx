@@ -4,6 +4,7 @@ import { ProductFormUI } from "./ProductFormUI";
 import { validateProduct } from "../../../utils/validateProduct";
 import { uploadImage } from "../../../services/uploadImage";
 import { updateProduct } from "../../../services/productService";
+import { Helmet } from 'react-helmet-async';
 import { SearchBar } from "../../SearchBar/SearchBar";
 import "./ProductFormContainer.css";
 
@@ -84,7 +85,7 @@ export const ProdUpdateFormContainer = () => {
 
             await updateProduct(selectedProduct.id, productData);
             setFile(null);
-            navigate(`/admin/products/success/${selectedProduct.id}`, { replace: true });
+            navigate(`/admin/products/success/${selectedProduct.id}`, { replace: true , state:{ action: "updated",},});
         } catch (error) {
             setErrors({ general: error.message });
         } finally {
@@ -94,6 +95,11 @@ export const ProdUpdateFormContainer = () => {
 
     return (
         <section className="admin-update-container">
+            <Helmet>
+                <title>Editar Producto | Admin Oniric</title>
+                <meta name="description" content="Modificar datos de una prenda existente en Oniric." />
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             <div className="search-wrapper">
                 <SearchBar onSelectProduct={setSelectedProduct}/>
             </div>

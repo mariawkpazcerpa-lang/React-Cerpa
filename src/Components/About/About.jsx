@@ -1,8 +1,17 @@
 import "./About.css";
+import { Helmet } from 'react-helmet-async';
+
 
 export const About = () => {
   return (
     <div className="About"> 
+      <Helmet>
+        <title>Sobre Nosotros | Oniric</title>
+        <meta
+          name="description"
+          content="Descubre nuestra historia y pasión por la moda. En Oniric creamos ropa de ensueño que combina estilo, comodidad y calidad con prendas únicas."
+        />
+      </Helmet>
     <img src="src\assets\Oniric-logo.png" alt="Oniric ~ Ropa de Ensueño" />
     <h1>Sobre Nosotros</h1>
     <h3>Descubre nuestra historia y pasión por la moda. 

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { deleteProduct } from "../../../services/productService";
 import { SearchBar } from "../../SearchBar/SearchBar";
+import { Helmet } from 'react-helmet-async';
 import "./ProductFormContainer.css";
 
 export const ProdDeleteFormContainer = () => {
@@ -47,7 +48,7 @@ export const ProdDeleteFormContainer = () => {
         try {
             await deleteProduct(selectedProduct.id);
             setSelectedProduct(null);
-            navigate("/admin/products", { replace: true });
+             navigate(`/admin/products/success/${selectedProduct.id}`, { replace: true  , state:{ action: "deleted",},});
         } catch(error) {
             console.error("Error al eliminar producto: ", error)
         } finally {
@@ -56,6 +57,11 @@ export const ProdDeleteFormContainer = () => {
     }
     return (
         <section className="admin-delete-container">
+            <Helmet>
+                <title>Eliminar Producto | Admin Oniric</title>
+                <meta name="description" content="Eliminar una prenda del catálogo de Oniric." />
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             <div className="search-wrapper">
                 <SearchBar onSelectProduct={handleSelect} />
             </div>
